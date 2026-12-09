@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Biodata Siswa — SMK IT Ihsanul Fikri</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+  </head>
+  <body>
+    <div class="shell" id="captureArea">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          SIF
+        </div>
+        <nav aria-label="Navigasi utama">
+          <a class="active" href="#beranda" data-nav="beranda">Beranda</a>
+          <a href="#biodata" data-nav="biodata">Biodata</a>
+          <a href="#profil" data-nav="profil">Profil</a>
+          <a href="#sekolah" id="navSekolah" data-nav="sekolah">Sekolah</a>
+        </nav>
+        <div class="status"><span class="status-dot"></span> Profil aktif</div>
+      </header>
+
+      <!-- TAB / SECTION BERANDA -->
+      <section class="home-hero" id="beranda" aria-labelledby="homeTitle">
+        <div class="home-content">
+          <div class="eyebrow">00 // SYSTEM PORTAL · SIF DIGITAL</div>
+          <h2 id="homeTitle" class="home-title">
+            Selamat Datang di <strong>Portal Digital Siswa</strong>
+          </h2>
+          <p class="home-desc">
+            Sistem identitas holografik dan ruang eksplorasi virtual 3D siswa <strong>SMK IT Ihsanul Fikri Mungkid</strong>. Kelola kartu profil digitalmu, unggah foto identitas, atau jelajahi ruang virtual secara interaktif.
+          </p>
+
+          <div class="home-actions">
+            <a href="#biodata" class="primary home-cta">Isi Biodata</a>
+            <button class="secondary" id="homeExploreBtn" type="button"><span>▶</span> Masuk Ruang 3D</button>
+          </div>
+
+          <div class="home-stats">
+            <div class="stat-box">
+              <span class="stat-num">01</span>
+              <span class="stat-label">Holographic ID</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">3D</span>
+              <span class="stat-label">Hologram Space</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-num">03</span>
+              <span class="stat-label">PPLG · TJKT · DKV</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <main>
+        <section class="copy" id="biodata">
+          <div class="school-tag" id="sekolah"><span>SMK IT</span> Ihsanul Fikri</div>
+          <div class="eyebrow">Profil siswa / holographic ID</div>
+          <h1 class="bio-title">Biodata <strong>Pelajar</strong></h1>
+          <p class="subtitle bio-description">
+            Kartu profil digital siswa SMK IT Ihsanul Fikri. Tekan “Edit biodata” untuk mengisi informasi pribadimu.
+          </p>
+          <div class="bio-grid" id="profil">
+            <div class="bio-item">
+              <span class="bio-label">Nama lengkap</span>
+              <span class="bio-value" data-field="nama" data-editable data-placeholder="Isi nama lengkap">Isi nama lengkap</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">NIS / NISN</span>
+              <span class="bio-value" data-field="nis" data-editable data-placeholder="Isi nomor siswa">Isi nomor siswa</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Kelas / jurusan</span>
+              <span class="bio-value" data-field="kelas" data-editable data-placeholder="Isi kelas dan jurusan">Isi kelas dan jurusan</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Tempat, tanggal lahir</span>
+              <span class="bio-value" data-field="ttl" data-editable data-placeholder="Isi tempat dan tanggal lahir">Isi tempat dan tanggal lahir</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Alamat</span>
+              <span class="bio-value" data-field="alamat" data-editable data-placeholder="Isi alamat">Isi alamat</span>
+            </div>
+            <div class="bio-item">
+              <span class="bio-label">Hobi / cita-cita</span>
+              <span class="bio-value" data-field="hobi" data-editable data-placeholder="Isi hobi dan cita-cita">Isi hobi dan cita-cita</span>
+            </div>
+          </div>
+
+          <div class="actions profile-actions">
+            <button class="primary" id="editBio" type="button" aria-pressed="false">Edit biodata</button>
+            <button class="secondary" id="scan" type="button" aria-label="Buka ruang hologram"><span>▶</span> Jelajahi ruang</button>
+          </div>
+
+          <div class="utility-actions" data-html2canvas-ignore="true">
+            <button class="util-btn" id="uploadPhotoBtn" type="button">📷 Ganti Foto</button>
+            <button class="util-btn" id="downloadBtn" type="button">⬇ Simpan ID (PNG)</button>
+            <button class="util-btn danger" id="resetBioBtn" type="button">↺ Reset</button>
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </div>
+        </section>
+
+        <section class="visual" id="visual" aria-label="Foto profil hologram">
+          <div class="orb-wrap" id="orbWrap">
+            <div class="orb">
+              <div class="orbit"></div>
+              <div class="orbit two"></div>
+              <div class="orbit three"></div>
+              <div class="core"></div>
+
+              <img id="profilePhoto" class="uploaded-portrait" alt="Foto profil siswa" hidden />
+
+              <svg id="defaultPortrait" class="portrait" viewBox="0 0 160 210" role="img" aria-label="Ilustrasi foto profil">
+                <circle cx="80" cy="58" r="31" fill="rgba(120,247,255,.16)" stroke="#78f7ff" stroke-width="2" />
+                <path d="M25 190c4-44 24-68 55-68s51 24 55 68" fill="rgba(120,247,255,.12)" stroke="#78f7ff" stroke-width="2" />
+                <path d="M55 60c0-17 10-29 25-29s25 12 25 29M48 190v-21m64 21v-21" fill="none" stroke="rgba(194,255,255,.8)" stroke-width="1.5" />
+                <path d="M33 145h94M40 157h80M52 171h56" stroke="rgba(120,247,255,.44)" stroke-width="1" />
+              </svg>
+
+              <i class="node n1"></i>
+              <i class="node n2"></i>
+              <i class="node n3"></i>
+              <i class="node n4"></i>
+              <div class="profile-seal">STUDENT PROFILE // SIF</div>
+            </div>
+          </div>
+
+          <article class="data-card left">
+            <div class="card-inner">
+              <div class="card-label">Identitas</div>
+              <div class="card-value">SANTRI</div>
+            </div>
+          </article>
+
+          <article class="data-card right">
+            <div class="card-inner">
+              <div class="card-label">Institusi</div>
+              <div class="card-value">SMK IT</div>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="ticker">
+        <div>SMK IT IHSANUL FIKRI // KARTU BIODATA DIGITAL</div>
+        <div class="metrics">
+          <div>STATUS <span>AKTIF</span></div>
+          <div>WIB <span id="clock">00:00:00</span></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- RUANG EKSPLORASI 3D -->
+    <section class="explore-room" id="exploreRoom" role="dialog" aria-modal="true" aria-labelledby="roomTitle" hidden>
+      <header class="room-header">
+        <button class="room-back" id="closeRoom" type="button">← Kembali</button>
+        <div class="room-heading">
+          <div class="room-kicker">SMK IT IHSANUL FIKRI // HOLOGRAM SPACE</div>
+          <h2 id="roomTitle">Ruang Eksplorasi</h2>
+        </div>
+        <div class="room-header-actions">
+          <button class="room-jump-btn" id="jumpToSchool" type="button">Ke Zona Sekolah →</button>
+          <div class="room-readout" id="roomReadout">POS 0 / 0 / 0</div>
+        </div>
+      </header>
+
+      <div class="room-viewport" id="roomViewport" tabindex="0" aria-label="Ruang hologram. Gunakan tombol panah dan W A S D untuk bergerak.">
+        <div class="room-world" id="roomWorld">
+          <div class="room-floor"></div>
+
+          <!-- Gerbang Tengah -->
+          <div class="room-gate" aria-hidden="true">
+            <div class="gate-ring gate-ring-one"></div>
+            <div class="gate-ring gate-ring-two"></div>
+            <div class="gate-core"></div>
+            <div class="gate-caption">IHSANUL FIKRI</div>
+          </div>
+
+          <!-- Panel Panduan Kiri & Kanan -->
+          <article class="room-object room-object-left">
+            <span class="object-label">01 / IDENTITAS</span>
+            <strong>Jelajahi</strong>
+            <span class="object-detail">Maju (W) untuk ke zona sekolah</span>
+          </article>
+          <article class="room-object room-object-right">
+            <span class="object-label">02 / NAVIGASI</span>
+            <strong>Bergerak bebas</strong>
+            <span class="object-detail">Geser layar untuk menoleh</span>
+          </article>
+
+          <!-- Kartu Biodata Siswa Melayang -->
+          <div class="student-identities" id="studentIdentities" aria-label="Identitas siswa yang melayang" aria-live="polite"></div>
+
+          <!-- Zona Profil SMK IT Ihsanul Fikri di Kedalaman Ruang 3D -->
+          <div class="room-school-zone" aria-label="Informasi SMK IT Ihsanul Fikri">
+            <article class="school-holo-card school-main">
+              <span class="object-label">03 // PROFIL SEKOLAH</span>
+              <strong>SMK IT IHSANUL FIKRI MUNGKID</strong>
+              <p>
+                SMK IT Ihsanul Fikri Mungkid adalah salah satu Sekolah Menengah Kejuruan yang berada di Kecamatan Mungkid, Kabupaten Magelang, Jawa Tengah, di sekitar Kawasan Strategis Nasional (KSN) Borobudur. Berlokasi strategis di Jalan Tembus Blabak–Mendut KM.03, dekat pasar, pusat perkantoran, dan UMKM, serta dilengkapi bangunan sekolah, mini market, dan masjid transit musafir.
+              </p>
+            </article>
+
+            <article class="school-holo-card school-visi">
+              <span class="object-label">04 // VISI &amp; MISI</span>
+              <strong>Visi dan Misi SMKIT Ihsanul Fikri</strong>
+              <p>
+                <strong>Visi:</strong> Terwujudnya lulusan yang berkarakter islami, berwawasan kebangsaan dan berdaya saing global.
+              </p>
+              <ul class="school-misi-list">
+                <li>Mengembangkan kurikulum dan strategi pembelajaran yang berfokus pada pendidikan karakter dan peningkatan intelektual.</li>
+                <li>Membangun lingkungan sekolah yang religius, kompetitif dan menumbuhkan semangat cinta tanah air.</li>
+                <li>Meningkatkan kompetensi guru dengan menumbuhkan budaya kerja profesional.</li>
+                <li>Menjalin kerjasama dengan Dunia Industri dan masyarakat dalam rangka meningkatkan relevansi dan kualitas pendidikan.</li>
+              </ul>
+            </article>
+
+            <article class="school-holo-card school-jurusan">
+              <span class="object-label">05 // KOMPETENSI KEAHLIAN</span>
+              <strong>PPLG · TJKT · DKV</strong>
+              <p>
+                Fokus pada Pengembangan Perangkat Lunak dan Gim (PPLG), Teknik Jaringan Komputer dan Telekomunikasi (TJKT), Desain Komunikasi Visual (DKV), serta pembinaan adab kepesantrenan terpadu.
+              </p>
+            </article>
+          </div>
+
+          <!-- Titik Cahaya Beacon -->
+          <div class="room-beacon beacon-one"></div>
+          <div class="room-beacon beacon-two"></div>
+          <div class="room-beacon beacon-three"></div>
+        </div>
+        <div class="room-reticle" aria-hidden="true"></div>
+      </div>
+
+      <footer class="room-footer">
+        <p class="room-help">PANAH / GESER: LIHAT <span>·</span> W A S D: BERGERAK <span>·</span> Q / E: TURUN / NAIK <span>·</span> ESC: KEMBALI</p>
+        <div class="touch-controls" id="touchControls" aria-label="Kontrol gerak sentuh">
+          <button type="button" data-control="q" aria-label="Turun">Q</button>
+          <button type="button" data-control="w" aria-label="Maju">W</button>
+          <button type="button" data-control="e" aria-label="Naik">E</button>
+          <button type="button" data-control="a" aria-label="Ke kiri">A</button>
+          <button type="button" data-control="s" aria-label="Mundur">S</button>
+          <button type="button" data-control="d" aria-label="Ke kanan">D</button>
+        </div>
+      </footer>
+    </section>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
